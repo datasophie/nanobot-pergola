@@ -1,0 +1,24 @@
+version: v1
+
+components:
+- name: nanobot
+  docker:
+    file: Dockerfile
+    platform:
+    - arch: amd64
+    - arch: arm64
+  ports:
+  - 8765
+  ingresses:
+  - host: web
+    path: /
+    port: 8765
+  storage:
+  - name: data
+    path: /home/nanobot/.nanobot
+    size: 8Gi
+  env:
+  - name: NANOBOT_DOCKER_BOOTSTRAP
+    value: "1"
+  - name: NANOBOT_WEB_TOKEN
+    config-ref: NANOBOT_WEB_TOKEN
